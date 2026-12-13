@@ -45,3 +45,7 @@ Unzip leaves files world-writable, hence the chmod. `public/.htaccess` maps clea
 - No school name for SIPORENNU (its live page shows the school name, so no screenshot or link).
 - No names of private individuals (Natural Liveaboard collaborator, thesis student, sibling).
 - No jamaah data, no family ties, no internal CV notes, no prospect-branded demos.
+
+## Vercel
+
+The old Vercel project (ahmad-thahir.vercel.app) keeps its last deployment: it redirects / to ahmadthahir.com and still serves /katering and /cv, whose links were already shared. `vercel.json` turns off auto-deploy from main so this static rebuild never replaces it.
