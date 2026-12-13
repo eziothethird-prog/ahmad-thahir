@@ -148,6 +148,7 @@ input[type=file]{padding:.55rem}
 .ok{display:none;background:#dcebe1;padding:1.5rem;border-radius:4px;color:var(--ink)}
 .ok.show{display:block}
 .ok h3{color:#14532d;margin-bottom:.4rem}
+.ok .sms{margin:1rem 0;max-width:34ch;padding:.75rem 1rem;background:#fff;border-radius:18px 18px 18px 4px;font-size:var(--s-sm);line-height:1.45}
 
 /* faq */
 .faq-grid{display:grid;gap:2rem}@media(min-width:900px){.faq-grid{grid-template-columns:.8fr 1.2fr;gap:3rem}}
