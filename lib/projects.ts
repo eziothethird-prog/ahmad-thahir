@@ -48,7 +48,7 @@ export const WORK: Project[] = [
     alt: l("Kotak pembaca RFID SIPORENNU di tangan", "The SIPORENNU RFID reader box in hand"),
     title: l("Sistem informasi sekolah dengan absensi RFID", "School information system with RFID attendance"),
     desc: l(
-      "Sistem khusus untuk sebuah madrasah di Makassar. Siswa menempelkan kartu di gerbang, absensinya tercatat, dan orang tua langsung menerima notifikasi di HP. Masih dalam tahap pengembangan dan uji coba.",
+      "Sistem khusus untuk sebuah sekolah. Siswa menempelkan kartu di gerbang, absensinya tercatat, dan orang tua langsung menerima notifikasi di HP. Masih dalam tahap pengembangan dan uji coba.",
       "A custom system for a school in Makassar. Students tap a card at the gate, attendance is recorded, and parents get a notification on their phone straight away. Still in development and trial."
     ),
     points: [

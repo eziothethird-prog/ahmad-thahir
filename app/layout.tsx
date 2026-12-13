@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     title: "Ahmad Thahir | Web Developer & IT Support",
     description: "Production websites, IT support, Roblox games and AI tools. Makassar, Indonesia.",
     url: "https://ahmadthahir.com",
-    images: ["/img/portrait.jpg"],
-    type: "profile",
+    images: [{ url: "/img/og.jpg", width: 1200, height: 630 }],
+    type: "website",
   },
   icons: { icon: "/favicon.svg" },
 };
@@ -59,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* restores the saved language before paint and enables entrance motion only when JS runs */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}catch(e){}document.documentElement.classList.add('js')`,
+            __html: `try{var l=localStorage.getItem('lang');if(l==='en'||location.pathname.indexOf('/websites')===0||location.pathname.indexOf('/demos')===0)document.documentElement.lang='en'}catch(e){}document.documentElement.classList.add('js')`,
           }}
         />
       </head>

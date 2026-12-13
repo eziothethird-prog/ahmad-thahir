@@ -179,3 +179,4 @@ footer a{text-underline-offset:3px}
 .mbar a+a{background:var(--copper);color:#1a0e05}
 @media(min-width:900px){.mbar{display:none}body{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js [data-rise]{opacity:1;transform:none}}
+@media(max-width:899px){html{scroll-padding-bottom:72px}}

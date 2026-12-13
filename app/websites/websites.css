@@ -114,7 +114,7 @@
 .notes p { margin-top: 8px; color: var(--ink-soft); max-width: 40ch; }
 
 /* ---------- work ---------- */
-.proof { background: var(--white); padding: var(--gap) var(--m); }
+.proof { background: var(--stone); padding: var(--gap) var(--m); }
 .proof-grid { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
 .proof-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; background: var(--stone); }
 .proof-card h3 { margin-top: 20px; font-size: var(--step-lead); letter-spacing: -0.015em; }
@@ -140,8 +140,9 @@ a.demo:hover strong { text-decoration: underline; }
 .build-price { margin-top: 18px; font-size: var(--step-head); font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
 .build-time { margin-top: 10px; color: var(--on-navy-soft); }
 .build ul { margin: 24px 0 32px; padding: 0 0 0 1.1em; display: grid; gap: 8px; color: var(--on-navy); }
-.build li::marker { color: var(--accent); }
-.build .ws-btn { margin-top: auto; width: 100%; }
+.build li::marker { color: var(--on-navy-soft); }
+.build .ws-btn { margin-top: auto; width: 100%; background: transparent; color: var(--on-navy); border: 1px solid #3a4a5c; }
+.build .ws-btn:hover { background: var(--navy-2); }
 
 /* ---------- care ---------- */
 .care { padding: var(--gap) var(--m); }
@@ -203,7 +204,7 @@ html.js .ws .ws-rise.shown { opacity: 1; transform: none; }
 
 /* ---------- footer ---------- */
 .ws-foot { background: var(--navy); color: var(--on-navy-soft); padding: 40px var(--m) 28px; overflow: hidden; }
-.foot-name { font-weight: 700; font-size: 26vw; line-height: 0.8; letter-spacing: -0.06em; color: var(--navy-2); margin-left: -0.04em; }
+.foot-name { font-weight: 700; font-size: 14vw; line-height: 0.85; letter-spacing: -0.05em; color: var(--on-navy); margin-left: -0.04em; }
 .foot-small { margin-top: 28px; font-size: var(--step-small); }
 
 @media (prefers-reduced-motion: reduce) {

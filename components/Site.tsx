@@ -11,15 +11,23 @@ export default function Site() {
   const [who, setWho] = useState<Audience>("recruiter");
   const [stage, setStage] = useState("hero");
   const [active, setActive] = useState(C.work[0].id);
+  const previewRef = useRef<HTMLDivElement>(null);
   const [brief, setBrief] = useState(C.planner.presets[0].text.id);
   const [msg, setMsg] = useState("");
   const [route, setRoute] = useState<"wa" | "mail">("wa");
   const t = (x: L) => x[lang];
 
   useEffect(() => {
+    // ?lang= link wins, then the visitor's earlier choice, then the browser language
+    const q = new URLSearchParams(location.search).get("lang");
     const saved = localStorage.getItem("lang");
-    if (saved === "en" || saved === "id") setLang(saved);
+    const pick = q === "en" || q === "id" ? q : saved === "en" || saved === "id" ? saved : navigator.language.toLowerCase().startsWith("id") ? "id" : "en";
+    setLang(pick);
   }, []);
+  // an untouched example brief follows the language switch
+  useEffect(() => {
+    setBrief((b) => C.planner.presets.find((p) => p.text.id === b || p.text.en === b)?.text[lang] ?? b);
+  }, [lang]);
   useEffect(() => {
     document.documentElement.lang = lang;
     localStorage.setItem("lang", lang);
@@ -67,16 +75,21 @@ export default function Site() {
     window.open(url, "_blank", "noopener");
   };
 
-  const navItems: [string, L][] = [
-    ["work", C.nav.work], ["gallery", C.nav.gallery], ["side", C.nav.side], ["cv", C.nav.cv], ["contact", C.nav.contact],
+  // [href, label, short label for the phone bar or null to hide it there]
+  const navItems: [string, L, L | null][] = [
+    ["#work", C.nav.work, C.nav.short.work], ["/websites", C.nav.offer, C.nav.short.offer], ["#side", C.nav.side, null],
+    ["#cv", C.nav.cv, C.nav.short.cv], ["#contact", C.nav.contact, C.nav.short.contact],
   ];
 
   return (
     <>
       <header className="bar">
         <nav aria-label={t(C.nav.label)}>
-          {navItems.map(([id, label]) => (
-            <a key={id} href={`#${id}`}>{t(label)}</a>
+          {navItems.map(([href, label, short]) => (
+            <a key={href} href={href} className={short ? undefined : "wide-only"}>
+              <span className="long">{t(label)}</span>
+              {short ? <span className="short" aria-hidden="true">{t(short)}</span> : null}
+            </a>
           ))}
         </nav>
         <div className="lang" role="group" aria-label="Language">
@@ -99,7 +112,6 @@ export default function Site() {
         <main className="column" id="top">
           {/* ---------- hero card ---------- */}
           <section className="card" data-stage="hero" aria-labelledby="name">
-            <div className="stripe" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <span key={i} />)}</div>
             <div className="card-body">
               <h1 id="name" className="display">Ahmad Thahir</h1>
               <p className="role">{t(C.hero.role)}</p>
@@ -117,12 +129,12 @@ export default function Site() {
                 </div>
                 <div className="who-out" aria-live="polite">
                   <p>{t(hero.text)}</p>
-                  <a className="btn" href={hero.href} {...(hero.download ? { download: true } : {})}>{t(hero.action)} <span aria-hidden="true">→</span></a>
+                  <a className="btn" href={t(hero.href)} {...(hero.download ? { download: true } : {})}>{t(hero.action)} <span aria-hidden="true">→</span></a>
                 </div>
               </div>
 
               <div className="links">
-                {C.links.filter((l) => l.href).map((l) => (
+                {C.links.filter((l) => l.href && "hero" in l).map((l) => (
                   <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
                 ))}
               </div>
@@ -130,7 +142,8 @@ export default function Site() {
           </section>
 
           {/* ---------- intro ---------- */}
-          <section className="intro measure" data-stage="hero" aria-label={t(C.nav.about)}>
+          <section className="intro measure" data-stage="hero" aria-labelledby="about-h">
+            <h2 id="about-h" className="sr-only">{t(C.nav.about)}</h2>
             {C.intro.map((p, i) => <p key={i} className="rise" style={{ ["--i" as string]: i }}>{t(p)}</p>)}
             <div className="facts">
               {C.facts.map((f, i) => (
@@ -149,12 +162,12 @@ export default function Site() {
           <ul className="names">
             {C.work.map((p) => (
               <li key={p.id}>
-                {p.img ? <img className="thumb" src={p.img} alt={t(p.alt)} loading="lazy" width={1280} height={800} /> : <div className="thumb drawn-thumb" aria-hidden="true">{t(p.title)}</div>}
+                {p.img ? <img className="thumb" src={p.img} alt={t(p.alt)} loading="lazy" width={1280} height={800} /> : null}
                 <button
                   aria-pressed={active === p.id}
                   onMouseEnter={() => setActive(p.id)}
                   onFocus={() => setActive(p.id)}
-                  onClick={() => setActive(p.id)}
+                  onClick={() => { setActive(p.id); setTimeout(() => previewRef.current?.querySelector<HTMLElement>(".detail a")?.focus(), 0); }}
                 >
                   <span className="n">{p.name}</span>
                   <span className="k">{t(p.kind)} · {p.year}</span>
@@ -166,7 +179,7 @@ export default function Site() {
               </li>
             ))}
           </ul>
-          <div className="preview" aria-live="polite">
+          <div className="preview" ref={previewRef}>
             <div className="frame">
               {C.work.map((p) =>
                 p.img ? (
@@ -184,6 +197,7 @@ export default function Site() {
       {/* ---------- the live thing: brief in, plan out ---------- */}
       <section className="planner" aria-labelledby="plan-h1">
         <div className="in">
+          <h2 id="plan-h1" className="display split-h">{t(C.planner.h1)}</h2>
           <label htmlFor="brief">{t(C.planner.label)}</label>
           <textarea id="brief" value={brief} onChange={(e) => setBrief(e.target.value)} spellCheck={false} />
           <div className="presets" role="group" aria-label={t(C.planner.presetsLabel)}>
@@ -191,7 +205,6 @@ export default function Site() {
               <button key={p.id} onClick={() => setBrief(p.text[lang])}>{t(p.label)}</button>
             ))}
           </div>
-          <h2 id="plan-h1" className="display split-h">{t(C.planner.h1)}</h2>
         </div>
         <div className="out">
           <div className="plan" data-ui aria-live="polite">
@@ -259,7 +272,7 @@ export default function Site() {
           {/* ---------- letter ---------- */}
           <section className="letter measure" data-stage="letter" aria-labelledby="letter-h">
             <h2 id="letter-h" className="sr-only">{t(C.nav.about)}</h2>
-            <img className="avatar rise" src="/img/portrait.jpg" alt="Ahmad Thahir" width={56} height={56} loading="lazy" />
+            <img className="avatar rise" src="/img/portrait-sm.jpg" alt="Ahmad Thahir" width={56} height={56} loading="lazy" />
             <div style={{ marginTop: 28 }}>
               {C.letter.map((p, i) => <p key={i} className="rise" dangerouslySetInnerHTML={{ __html: t(p) }} />)}
             </div>
@@ -328,14 +341,13 @@ export default function Site() {
 
       {/* ---------- footer ---------- */}
       <footer>
-        <div className="stripe" aria-hidden="true">{Array.from({ length: 48 }, (_, i) => <span key={i} />)}</div>
         <div className="foot">
           <div className="pic"><img src="/img/travel.jpg" alt={t(C.footer.alt)} loading="lazy" width={1600} height={1600} /></div>
           <div className="menu">
             <p className="display mark">Ahmad Thahir</p>
             <nav aria-label={t(C.nav.label)}>
               <a href="#top">{t(C.nav.top)}</a>
-              {navItems.map(([id, label]) => <a key={id} href={`#${id}`}>{t(label)}</a>)}
+              {navItems.map(([href, label]) => <a key={href} href={href}>{t(label)}</a>)}
             </nav>
             <div className="blocks">
               <div>

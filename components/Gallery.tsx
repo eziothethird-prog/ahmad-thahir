@@ -7,14 +7,15 @@ type Item = { src: string; cap: L };
 
 // A ring of floating cards in 3D. Drag, arrow keys or the buttons turn it; it drifts on its own when idle.
 export default function Gallery({ items, lang, labels }: {
-  items: Item[]; lang: Lang; labels: { prev: L; next: L; hint: L; region: L };
+  items: Item[]; lang: Lang; labels: { prev: L; next: L; hint: L; region: L; pause: L; play: L };
 }) {
   const ringRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [front, setFront] = useState(0);
+  const [run, setRun] = useState(true);
   const N = items.length;
   const step = 360 / N;
-  const s = useRef({ angle: 0, vel: 0, target: null as number | null, drag: false, lastX: 0, hover: false, seen: false, front: 0 });
+  const s = useRef({ angle: 0, vel: 0, target: null as number | null, drag: false, lastX: 0, hover: false, focus: false, run: true, seen: false, front: 0, last: 0 });
 
   useEffect(() => {
     const ring = ringRef.current!, stage = stageRef.current!;
@@ -40,8 +41,10 @@ export default function Gallery({ items, lang, labels }: {
       if (f !== st.front) { st.front = f; setFront(f); }
     };
 
-    const tick = () => {
+    const tick = (now: number) => {
       const st = s.current;
+      // time-based drift, so high-refresh screens do not spin faster
+      const dt = st.last ? Math.min(now - st.last, 64) : 16; st.last = now;
       if (st.target !== null) {
         const d = st.target - st.angle;
         st.angle += d * 0.12;
@@ -49,7 +52,7 @@ export default function Gallery({ items, lang, labels }: {
       } else if (!st.drag) {
         if (Math.abs(st.vel) > 0.02) { st.angle += st.vel; st.vel *= 0.94; }
         else if (st.vel !== 0) { st.vel = 0; st.target = Math.round(st.angle / step) * step; }
-        else if (!still && !st.hover && st.seen) st.angle -= 0.05;
+        else if (!still && st.run && !st.hover && !st.focus && st.seen) st.angle -= 0.003 * dt;
       }
       paint();
       raf = requestAnimationFrame(tick);
@@ -66,6 +69,11 @@ export default function Gallery({ items, lang, labels }: {
     };
     const up = () => { s.current.drag = false; stage.classList.remove("grabbing"); };
     const enter = () => { s.current.hover = true; };
+    const fin = () => { s.current.focus = true; };
+    const fout = () => { s.current.focus = false; };
+    const box = stage.parentElement!;
+    box.addEventListener("focusin", fin);
+    box.addEventListener("focusout", fout);
     const leave = () => { s.current.hover = false; };
 
     const io = new IntersectionObserver(([e]) => { s.current.seen = e.isIntersecting; });
@@ -91,6 +99,8 @@ export default function Gallery({ items, lang, labels }: {
       stage.removeEventListener("pointercancel", up);
       stage.removeEventListener("pointerenter", enter);
       stage.removeEventListener("pointerleave", leave);
+      box.removeEventListener("focusin", fin);
+      box.removeEventListener("focusout", fout);
     };
   }, [N, step]);
 
@@ -133,7 +143,8 @@ export default function Gallery({ items, lang, labels }: {
       </div>
       <div className="ring-bar">
         <button className="chip" onClick={() => go(-1)} aria-label={labels.prev[lang]}>←</button>
-        <p className="ring-cap" aria-live="polite">
+        <button className="chip" onClick={() => { const r = !run; s.current.run = r; setRun(r); }} aria-pressed={!run}>{run ? labels.pause[lang] : labels.play[lang]}</button>
+        <p className="ring-cap" aria-live={run ? "off" : "polite"}>
           <b>{front + 1} / {N}</b> {items[front].cap[lang]}
         </p>
         <button className="chip" onClick={() => go(1)} aria-label={labels.next[lang]}>→</button>

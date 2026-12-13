@@ -13,7 +13,9 @@ export const C = {
     about: l("Tentang saya", "About me"),
     work: l("Proyek klien", "Client work"),
     side: l("Di luar jam kerja", "After hours"),
-    cv: l("Riwayat", "Résumé"),
+    cv: l("CV", "Résumé"),
+    offer: l("Jasa website", "Websites for business"),
+    short: { work: l("Proyek", "Work"), offer: l("Jasa web", "Websites"), cv: l("CV", "Résumé"), contact: l("Kontak", "Contact") },
     gallery: l("Di balik layar", "Behind the scenes"),
     contact: l("Hubungi saya", "Get in touch"),
   },
@@ -36,20 +38,20 @@ export const C = {
         label: l("Recruiter", "Recruiter"),
         text: l(
           "S1 Teknik Komputer UNM (IPK 3.55), 3 tahun IT support, dan web production yang masih jalan sampai sekarang. CV lengkap bisa diunduh langsung.",
-          "BEng in Computer Engineering (GPA 3.55), three years of IT support, and production websites that are still running. The full résumé is one click away."
+          "BEng in Computer Engineering (GPA 3.55), almost three years of IT support, and production websites that are still running. The full résumé is one click away."
         ),
         action: l("Unduh CV (PDF)", "Download résumé (PDF)"),
-        href: "/cv/Ahmad-Thahir-CV-Web-Developer-EN.pdf",
+        href: l("/cv/Ahmad-Thahir-CV-Web-Developer-ID.pdf", "/cv/Ahmad-Thahir-CV-Web-Developer-EN.pdf"),
         download: true,
       },
       client: {
         label: l("Pemilik bisnis", "Business owner"),
         text: l(
           "Ceritakan bisnismu di bagian bawah, nanti muncul rencana website berdasarkan proyek yang sudah pernah saya kerjakan.",
-          "Describe your business further down and you'll get a website plan based on projects I've already shipped."
+          "Fixed-price websites for Australian trades and small businesses, built on Perth time. Packages and prices are on one page."
         ),
-        action: l("Lihat proyek klien", "See client work"),
-        href: "#work",
+        action: l("Lihat proyek klien", "See website packages"),
+        href: l("#work", "/websites"),
         download: false,
       },
       friend: {
@@ -59,7 +61,7 @@ export const C = {
           "There are three Roblox games, Minecraft and Project Zomboid servers, a Resident Evil co-op mod, and a few home-made AI tools."
         ),
         action: l("Lihat proyek iseng", "See side projects"),
-        href: "#side",
+        href: l("#side", "#side"),
         download: false,
       },
     },
@@ -67,8 +69,8 @@ export const C = {
 
   // links: leave href empty to hide a slot until the account exists
   links: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/ahmad-thahir/" },
-    { label: "GitHub", href: "https://github.com/eziothethird-prog" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/ahmad-thahir/", hero: true },
+    { label: "GitHub", href: "https://github.com/eziothethird-prog", hero: true },
     { label: "Instagram", href: "https://instagram.com/atstaaa/" },
     { label: "TikTok", href: "https://www.tiktok.com/@atstaaa" },
     { label: "frost.rip", href: "https://www.frost.rip/atsta/" },
@@ -87,20 +89,16 @@ export const C = {
       "Sejak Januari 2026 saya freelance sebagai web developer. Sebelumnya saya IT support di sebuah biro travel umrah di Makassar selama hampir tiga tahun, sambil membangun website resminya.",
       "Since January 2026 I've freelanced as a web developer. Before that I spent almost three years as IT support at an umrah travel agency in Makassar, while building its official website."
     ),
-    l(
-      "Saya bekerja dengan AI (Claude Code, Cursor) supaya lebih cepat, tapi rancangan sistem, pengujian, dan tanggung jawab atas kode tetap di saya.",
-      "I work with AI (Claude Code, Cursor) to move faster, but the system design, the testing and the responsibility for the code stay with me."
-    ),
   ],
   facts: [
-    { n: "3+", label: l("situs klien live di production", "client sites live in production") },
+    { n: "3", label: l("situs klien live di production", "client sites live in production") },
     { n: "3", label: l("tahun IT support", "years of IT support") },
-    { n: "3", label: l("game Roblox dipublikasikan", "Roblox games published") },
+    { n: "421", label: l("tes otomatis di satu proyek klien", "automated tests on one client project") },
   ],
 
   workIntro: l(
-    "Website dan sistem yang saya bangun untuk bisnis, sekolah, dan tugas akhir. Arahkan kursor ke nama untuk melihat detailnya.",
-    "Websites and systems I built for businesses, a school, and theses. Point at a name to see the details."
+    "Website dan sistem yang saya bangun untuk bisnis, sekolah, dan tugas akhir. Pilih nama untuk melihat detailnya.",
+    "Websites and systems I built for businesses, a school, and theses. Pick a name to see the details."
   ),
   work: WORK,
 
@@ -133,6 +131,8 @@ export const C = {
   galleryLabels: {
     prev: l("Kartu sebelumnya", "Previous card"),
     next: l("Kartu berikutnya", "Next card"),
+    pause: l("Jeda", "Pause"),
+    play: l("Putar", "Play"),
     hint: l("Seret, pakai tombol panah, atau klik kartu untuk memutar.", "Drag, use the arrow keys, or click a card to turn the ring."),
     region: l("Galeri foto", "Photo gallery"),
   },
@@ -168,8 +168,8 @@ export const C = {
       "I've been learning computers since vocational school at SMK Telkom Makassar, starting with network cables and Windows installs. My university thesis was a token-based prepaid water meter on an ESP32, and since then I've liked making things people actually use."
     ),
     l(
-      "Pekerjaan pertama saya di lapangan bersama Telkom Akses, lalu menyunting berita di iNews TV, membuat konten TikTok, dan tiga tahun menjadi IT support. Semua itu membuat saya terbiasa dengan tenggat, pengguna yang tidak sabar, dan masalah yang harus selesai hari itu juga.",
-      "My first job was field work with Telkom Akses, then editing news at iNews TV, making TikTok content, and three years in IT support. All of that got me used to deadlines, impatient users, and problems that have to be fixed the same day."
+      "Pekerjaan pertama saya di lapangan bersama Telkom Akses, lalu menyunting berita di iNews TV, membuat konten TikTok, dan hampir tiga tahun menjadi IT support. Semua itu membuat saya terbiasa dengan tenggat, pengguna yang tidak sabar, dan masalah yang harus selesai hari itu juga.",
+      "My first job was field work with Telkom Akses, then editing news at iNews TV, making TikTok content, and almost three years in IT support. All of that got me used to deadlines, impatient users, and problems that have to be fixed the same day."
     ),
     l(
       "Sekarang saya fokus membangun website untuk bisnis lokal. Saya memakai AI sebagai alat kerja, dan saya selalu <mark>terbuka soal itu kepada klien dan perusahaan</mark>. AI mempercepat pengerjaan, sedangkan rancangan, pengecekan, dan tanggung jawabnya tetap di tangan saya.",
@@ -182,10 +182,10 @@ export const C = {
   ],
 
   cv: {
-    note: l("Ringkasan riwayat. Versi lengkap ada di PDF.", "A summary. The full version is in the PDF."),
+    note: l("Ringkasan riwayat kerja. Versi lengkap ada di PDF.", "A summary. The full version is in the PDF."),
     groups: [
       { id: "exp", title: l("Pengalaman", "Experience"), rows: [
-        { t: l("Web Developer (freelance)", "Web Developer (freelance)"), y: "2026 – now", d: l("Website production untuk travel, kapal wisata, sekolah dan F&B, dari kebutuhan sampai deploy.", "Production websites for travel, boat charter, education and F&B, from requirements to deployment.") },
+        { t: l("Web Developer (freelance)", "Web Developer (freelance)"), y: "2026 –", d: l("Website production untuk travel, kapal wisata, sekolah dan F&B, dari kebutuhan sampai deploy.", "Production websites for travel, boat charter, education and F&B, from requirements to deployment.") },
         { t: l("IT Support · PT. Al Ikhlas Wisata Mandiri", "IT Support · PT. Al Ikhlas Wisata Mandiri"), y: "2023 – 2025", d: l("Hardware, software dan jaringan kantor; membangun dan merawat awmtour.com.", "Office hardware, software and network; built and maintained awmtour.com.") },
         { t: l("Video Content Creator (magang) · Magau Kreatif Digital", "Video Content Creator (intern) · Magau Kreatif Digital"), y: "2024 – 2025", d: l("Riset tren, naskah dan video pendek TikTok.", "Trend research, scripts and short TikTok videos.") },
         { t: l("Video Editor · iNews TV Makassar", "Video Editor · iNews TV Makassar"), y: "2022 – 2023", d: l("Menyunting video berita dan naskah untuk siaran.", "Edited news video and scripts for broadcast.") },
@@ -232,7 +232,7 @@ export const C = {
     nextMail: l("Pesanmu dibuka di aplikasi email, tinggal tekan kirim.", "Your message opens in your email app, ready to send."),
     fallback: l("Halo Ahmad, saya melihat website-mu.", "Hi Ahmad, I saw your website."),
     subject: l("Halo dari ahmadthahir.com", "Hello from ahmadthahir.com"),
-    caption: l("Di meja kerja", "At the desk"),
+    caption: l("Di kantor AWM Tour", "At AWM Tour's office"),
   },
 
   footer: {
@@ -246,7 +246,7 @@ export const C = {
   stage2: [
     { id: "games", src: "/img/arena.jpg", pos: "50% 50%", caption: l("Rune Blade Arena, Roblox", "Rune Blade Arena, Roblox") },
     { id: "joget", src: "/img/joget.jpg", pos: "50% 50%", caption: l("Pantai Joget Club, Roblox", "Pantai Joget Club, Roblox") },
-    { id: "ai", src: "/img/desk.jpg", pos: "50% 30%", caption: l("Meja kerja, Makassar", "At the desk, Makassar") },
+    { id: "ai", src: "/img/desk.jpg", pos: "50% 30%", caption: l("Kantor AWM Tour, Makassar", "At AWM Tour's office, Makassar") },
     { id: "letter", src: "/img/formal.jpg", pos: "50% 50%", caption: l("Ahmad Thahir", "Ahmad Thahir") },
   ],
 };
@@ -254,6 +254,11 @@ export const C = {
 /* ---------- the planner: keyword rules drawn from real projects ---------- */
 type Rule = { keys: string[]; title: L; ref: string; pages: L; features: L; stack: string; time: L };
 const RULES: Rule[] = [
+  { keys: ["plumb", "electric", "builder", "tradie", "trade", "roof", "carpent", "painter", "landscap", "tukang", "ledeng", "listrik", "bengkel"], ref: l("demo Tuart Coast (fiktif)", "Tuart Coast demo (fictional)").en,
+    title: l("Website jasa tukang & servis", "Website for a trade or local service"),
+    pages: l("Satu halaman panjang atau 5–7 halaman: layanan, area, hasil kerja, ulasan, kontak", "One long page or 5–7 pages: services, suburbs, recent jobs, reviews, contact"),
+    features: l("Tombol telepon & minta penawaran di layar pertama, lisensi dan asuransi terlihat, formulir ke email", "Call and quote buttons on the first screen, licence and insurance shown, enquiry form to your inbox"),
+    stack: "HTML · CSS · Hostinger", time: l("7 hari – 3 minggu", "7 days – 3 weeks") },
   { keys: ["umrah", "haji", "travel", "jamaah", "tour", "wisata religi"], ref: "AWM Tour",
     title: l("Website travel umrah + panel admin", "Umrah travel website + admin panel"),
     pages: l("Beranda, paket & jadwal, galeri, blog, FAQ, daftar online", "Home, packages & schedules, gallery, blog, FAQ, online sign-up"),

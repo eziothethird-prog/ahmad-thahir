@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const EMAIL = "thahir@ahmadthahir.com";
 const mail = (subject: string) =>
   `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-    "Hi Thahir,\n\nBusiness name:\nTrade / what we do:\nSuburb(s) we serve:\nCurrent website or Facebook page (if any):\nWhat we want more of (quote requests, bookings, calls):\n\nThanks,\n"
+    "Hi Ahmad,\n\nBusiness name:\nTrade / what we do:\nSuburb(s) we serve:\nCurrent website or Facebook page (if any):\nWhat we want more of (quote requests, bookings, calls):\n\nThanks,\n"
   )}`;
 const QUOTE_MAIL = mail("Website for my business");
 
@@ -14,7 +14,7 @@ const TRADES_DEMO: string | null = "/demos/tuart-coast/";
 
 const WORK = [
   { name: "AWM Tour", href: "https://awmtour.com", img: "/img/shots/awmtour.jpg", what: "Umrah travel agency. Packages, schedules and bookings to WhatsApp.", year: "2023–2026" },
-  { name: "Natural Liveaboard", href: "https://naturalliveaboard.com", img: "/img/shots/liveaboard.jpg", what: "Boat trips in Komodo. Three languages, per-cabin prices, booking requests.", year: "2026" },
+  { name: "Natural Liveaboard", href: "https://naturalliveaboard.com", img: "/img/shots/liveaboard.jpg", what: "Boat trips in Komodo. Three languages, per-cabin prices, booking requests. Built with a fellow developer.", year: "2026" },
   { name: "Evely Bakery", href: null, img: "/img/evely.jpg", what: "Bakery with several outlets. Catalogue and pre-orders, all editable by the owner.", year: "2026" },
 ];
 
@@ -44,12 +44,12 @@ const STEPS = [
 ];
 
 const FAQ = [
-  { q: "Why does it cost less than a local agency?", a: "I work alone from Makassar, Indonesia, where running costs are lower. The tools, the code and the standards are the ones Australian agencies use. I use AI tools to work faster and say so openly; the design decisions and the checking are mine, and every site is tested on a real phone before you see it." },
+  { q: "Why does it cost less than a local agency?", a: "I work alone from Makassar, Indonesia, where running costs are lower. I use the same mainstream tools and web standards as most agencies. I use AI tools to work faster and say so openly; the design decisions and the checking are mine, and every site is tested on a real phone before you see it." },
   { q: "Do we ever need a phone or video call?", a: "No. Everything happens by email or chat, in writing, so you always have a record of what was agreed. Reply in your own time, between jobs." },
   { q: "Who owns the website and the domain?", a: "You do. The domain is registered in your name, and the design and content are yours once the balance is paid. Leave whenever you like and you take the site with you." },
   { q: "How do I pay?", a: "Invoices are in Australian dollars. Pay by bank transfer to my AUD account (BSB and account number on the invoice) or by PayPal. No GST is added, because I am a non-resident supplier billing your business." },
   { q: "What if I stop the monthly plan?", a: "After the minimum term (3 months, or 6 for Local Growth), give 30 days' notice by email. I send you the site files and help move it to a new host; the first hour of that help is free." },
-  { q: "Can you guarantee I'll rank first on Google?", a: "No, and be careful of anyone who does. I guarantee what I control: what gets built, the dates, and the monthly work in your plan. Each monthly report shows what changed in calls, quote requests and Google views." },
+  { q: "Can you guarantee I'll rank first on Google?", a: "No, and be careful of anyone who does. I commit in writing to what I control: what gets built, the dates, and the monthly work in your plan. Each monthly report shows what changed in calls, quote requests and Google views." },
 ];
 
 function usePerthClock() {
@@ -138,7 +138,7 @@ export default function Websites() {
             <a className="ws-btn ws-btn-big" href={QUOTE_MAIL}>Ask for a quote</a>
             <p className="hero-status" aria-live="polite">
               {clock ? (
-                <><strong>{clock.time} in Perth, same as my desk.</strong> {clock.open ? "I'm working now; email gets a reply within a few hours." : "I'm off for the day and reply from 8 am."}</>
+                <><strong>{clock.time} in Perth, same as my desk.</strong> {clock.open ? "I'm working now; email usually gets a reply within a few hours." : "I'm off for the day and reply from 8 am."}</>
               ) : "Same clock as Perth. Replies within one working day."}
             </p>
           </div>
@@ -146,7 +146,7 @@ export default function Websites() {
       </section>
 
       <div className="promise">
-        <div><h2>See your home page in 3 days.</h2><p>Free. You pay nothing until you like it.</p></div>
+        <div><h2>See your home page in 3 working days.</h2><p>Free. You pay nothing until you like it.</p></div>
         <div><h2>Invoiced in Australian dollars.</h2><p>Paid to an AUD account, no GST added.</p></div>
         <div><h2>Your domain, your logins.</h2><p>Registered in your name. Leave any time with your site.</p></div>
       </div>
@@ -251,7 +251,7 @@ export default function Websites() {
           <h2 id="contact-h">Tell me your trade and suburbs.</h2>
           <p>I&apos;ll reply with what your website should do first, in writing, within one working day.</p>
         </div>
-        <img className="reach-pic" src="/img/portrait.jpg" alt="Ahmad Thahir" width={170} height={170} loading="lazy" />
+        <img className="reach-pic" src="/img/portrait-sm.jpg" alt="Ahmad Thahir" width={170} height={170} loading="lazy" />
         <div className="reach-links">
           <a className="ws-btn ws-btn-big" href={QUOTE_MAIL}>Ask for a quote</a>
           <p className="reach-mail"><a href={QUOTE_MAIL}>{EMAIL}</a> <CopyEmail /></p>
@@ -261,7 +261,7 @@ export default function Websites() {
 
       <footer className="ws-foot">
         <div className="foot-name" aria-hidden="true">Thahir</div>
-        <p className="foot-small">© 2026 Ahmad Thahir · Sole trader, Makassar, Indonesia · Demos show fictional businesses · Demo photos are stock, credited on each demo. <a href="/">Full portfolio and CV</a></p>
+        <p className="foot-small">© 2026 Ahmad Thahir · Independent developer, Makassar, Indonesia · Demos show fictional businesses · Demo photos are stock, credited on each demo. <a href="/">Full portfolio and CV</a></p>
       </footer>
     </div>
   );
