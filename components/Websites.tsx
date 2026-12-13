@@ -198,11 +198,12 @@ export default function Websites() {
         <h2 id="prices-h" className="prices-h">Websites from <span className="price-block">A$690</span></h2>
         <p className="prices-sub">One fixed price per package, in Australian dollars. Half to start, half before it goes live.</p>
         <div className="builds">
-          {BUILDS.map((b) => (
-            <article key={b.name} className="build ws-rise">
+          {/* Business leads; Starter and Growth sit beside it as the smaller and bigger option */}
+          {[BUILDS[1], BUILDS[0], BUILDS[2]].map((b, n) => (
+            <article key={b.name} className={`build ws-rise${n === 0 ? " build-lead" : ""}`}>
               <h3>{b.name}</h3>
               <p className="build-price">{b.price}</p>
-              <p className="build-time">Ready in {b.time}</p>
+              <p className="build-time">Ready in {b.time}.{n === 0 && " The one I recommend for most trades."}</p>
               <ul>{b.items.map((i) => <li key={i}>{i}</li>)}</ul>
               <a className="ws-btn" href={mail(`Quote for a ${b.name} website`)}>Quote for {b.name}</a>
             </article>
