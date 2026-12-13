@@ -92,8 +92,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .area-grid{display:grid;gap:2.5rem}
 @media(min-width:900px){.area-grid{grid-template-columns:1fr 1fr;align-items:center;gap:3rem}}
 .subs{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
-.subs a{display:inline-block;padding:.5rem 1rem;background:var(--card);border-radius:999px;text-decoration:none;font-weight:500;min-height:44px;line-height:1.7;transition:background .15s,color .15s}
-.subs a:hover{background:var(--teal);color:#fff}
+.subs span{display:inline-block;padding:.5rem 1rem;background:var(--card);border-radius:999px;font-weight:500;line-height:1.7}
 .note{font-size:var(--s-sm);color:var(--mute);margin-top:1rem}
 .area-pic img{aspect-ratio:4/3}
 

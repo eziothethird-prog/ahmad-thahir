@@ -31,6 +31,9 @@ export default function Site() {
   useEffect(() => {
     document.documentElement.lang = lang;
     localStorage.setItem("lang", lang);
+    // drop ?lang= once read, so a later switch survives a reload
+    const u = new URL(location.href);
+    if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); history.replaceState(null, "", u); }
   }, [lang]);
 
   // the fixed half follows whichever section is in the middle of the screen
@@ -83,6 +86,7 @@ export default function Site() {
 
   return (
     <>
+      <a className="skip" href="#top">{lang === "id" ? "Langsung ke isi" : "Skip to content"}</a>
       <header className="bar">
         <nav aria-label={t(C.nav.label)}>
           {navItems.map(([href, label, short]) => (
@@ -173,7 +177,11 @@ export default function Site() {
                   <span className="k">{t(p.kind)} · {p.year}</span>
                 </button>
                 <details className="mob-detail">
-                  <summary>{t(p.title)}</summary>
+                  <summary>
+                    <span className="n">{p.name}</span>
+                    <span className="k">{t(p.kind)} · {p.year}</span>
+                    <span className="s">{t(p.title)}</span>
+                  </summary>
                   <Detail p={p} t={t} more={C.labels.visit} />
                 </details>
               </li>

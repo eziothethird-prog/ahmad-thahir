@@ -53,7 +53,7 @@ const FAQ = [
 ];
 
 function usePerthClock() {
-  const [now, setNow] = useState<{ time: string; open: boolean } | null>(null);
+  const [now, setNow] = useState<{ time: string; open: boolean; next: string } | null>(null);
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Perth", hour: "numeric", minute: "2-digit", hour12: true });
     const parts = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Perth", weekday: "short", hour: "numeric", hour12: false });
@@ -61,7 +61,10 @@ function usePerthClock() {
       const d = new Date();
       const p = Object.fromEntries(parts.formatToParts(d).map((x) => [x.type, x.value]));
       const h = Number(p.hour) % 24;
-      setNow({ time: fmt.format(d).replace(" ", " "), open: p.weekday !== "Sun" && h >= 8 && h < 18 });
+      const open = p.weekday !== "Sun" && h >= 8 && h < 18;
+      // when closed, say which morning the reply comes
+      const next = p.weekday === "Sun" || (p.weekday === "Sat" && h >= 18) ? "8 am Monday" : h < 8 ? "8 am" : "8 am tomorrow";
+      setNow({ time: fmt.format(d).replace(" ", " "), open, next });
     };
     tick();
     const id = setInterval(tick, 15000);
@@ -138,7 +141,7 @@ export default function Websites() {
             <a className="ws-btn ws-btn-big" href={QUOTE_MAIL}>Ask for a quote</a>
             <p className="hero-status" aria-live="polite">
               {clock ? (
-                <><strong>{clock.time} in Perth, same as my desk.</strong> {clock.open ? "I'm working now; email usually gets a reply within a few hours." : "I'm off for the day and reply from 8 am."}</>
+                <><strong>{clock.time} in Perth, same as my desk.</strong> {clock.open ? "I'm working now; email usually gets a reply within a few hours." : `I'm off now and reply from ${clock.next}.`}</>
               ) : "Same clock as Perth. Replies within one working day."}
             </p>
           </div>

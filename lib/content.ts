@@ -252,6 +252,10 @@ export const C = {
 };
 
 /* ---------- the planner: keyword rules drawn from real projects ---------- */
+// the brief is optional: an empty one leaves no dangling "My business:"
+const aboutBiz = (brief: string, lang: Lang) =>
+  brief.trim() ? (lang === "id" ? " Bisnis saya: " : " My business: ") + brief.trim() : "";
+
 type Rule = { keys: string[]; title: L; ref: string; pages: L; features: L; stack: string; time: L };
 const RULES: Rule[] = [
   { keys: ["plumb", "electric", "builder", "tradie", "trade", "roof", "carpent", "painter", "landscap", "tukang", "ledeng", "listrik", "bengkel"], ref: l("demo Tuart Coast (fiktif)", "Tuart Coast demo (fictional)").en,
@@ -274,12 +278,12 @@ const RULES: Rule[] = [
     pages: l("Login per peran, dashboard guru, data siswa, laporan, pengumuman", "Role-based login, teacher dashboard, student records, reports, announcements"),
     features: l("Akun murid/guru/admin, catatan harian, unggah foto, video pelatihan", "Student/teacher/admin accounts, daily logs, photo upload, training videos"),
     stack: "Laravel · MySQL · VPS", time: l("6–10 minggu", "6–10 weeks") },
-  { keys: ["roti", "bakery", "kue", "cake", "toko", "shop", "outlet", "makan", "restoran", "cafe", "kafe", "kuliner", "food", "katalog"], ref: "Evely Cake & Bakery",
+  { keys: ["roti", "bakery", "kue", "cake", "toko", "shop", "outlet", "makan", "restoran", "cafe", "kafe", "kuliner", "food", "katalog", "restaurant", "menu", "catering", "katering"], ref: "Evely Cake & Bakery",
     title: l("Company profile + katalog produk", "Company profile + product catalogue"),
     pages: l("Beranda, katalog, hampers, lokasi outlet, kontak", "Home, catalogue, hampers, outlet locations, contact"),
     features: l("Panel admin untuk produk & pesanan, pesan lewat WhatsApp", "Admin panel for products & orders, ordering via WhatsApp"),
     stack: "Laravel · Filament · MySQL", time: l("2–4 minggu", "2–4 weeks") },
-  { keys: ["kos", "kost", "rental", "sewa", "mobil", "car", "rent", "klinik", "clinic", "dokter", "dental", "gigi"], ref: l("demo kos, rental & klinik", "rental & clinic demos").id,
+  { keys: ["kos", "kost", "rental", "sewa", "mobil", "car", "rent", "klinik", "clinic", "dokter", "dental", "gigi", "dentist", "salon", "barber", "spa", "beauty", "booking"], ref: l("demo kos, rental & klinik", "rental & clinic demos").id,
     title: l("Website layanan lokal dengan booking", "Local service site with booking"),
     pages: l("Beranda, layanan & harga, galeri, lokasi, kontak", "Home, services & prices, gallery, location, contact"),
     features: l("Ketersediaan, formulir booking, tombol WhatsApp, Google Maps", "Availability, booking form, WhatsApp button, Google Maps"),
@@ -306,7 +310,7 @@ export function plan(brief: string, lang: Lang) {
         ["Stack", "Next.js · Tailwind"],
         [lang === "id" ? "Perkiraan waktu" : "Rough timeline", lang === "id" ? "1–3 minggu" : "1–3 weeks"],
       ] as [string, string][],
-      message: (lang === "id" ? "Halo Ahmad, saya mau tanya soal website. Bisnis saya: " : "Hi Ahmad, I'd like to ask about a website. My business: ") + brief,
+      message: (lang === "id" ? "Halo Ahmad, saya mau tanya soal website." : "Hi Ahmad, I'd like to ask about a website.") + aboutBiz(brief, lang),
     };
   }
   return {
@@ -319,7 +323,7 @@ export function plan(brief: string, lang: Lang) {
       [lang === "id" ? "Perkiraan waktu" : "Rough timeline", L(hit.time)],
     ] as [string, string][],
     message:
-      (lang === "id" ? `Halo Ahmad, saya tertarik dengan "${L(hit.title)}". Bisnis saya: ` : `Hi Ahmad, I'm interested in "${L(hit.title)}". My business: `) + brief,
+      (lang === "id" ? `Halo Ahmad, saya tertarik dengan "${L(hit.title)}".` : `Hi Ahmad, I'm interested in "${L(hit.title)}".`) + aboutBiz(brief, lang),
   };
 }
 
