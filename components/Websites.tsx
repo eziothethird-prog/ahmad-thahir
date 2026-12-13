@@ -36,6 +36,14 @@ const PLANS = [
   { name: "Local Growth", price: "A$299", what: "Care Plus, plus 2 new suburb or service pages a month, directory listings and review replies." },
 ];
 
+// Google listing only, for businesses not buying a website. Source: jasa-web-au/PAKET-GBP.md
+const MAPS = [
+  { name: "Setup", price: "A$190", unit: " once", what: "Categories, services, service area, opening hours, description, your own photos, and the same name, address and phone on five big directories." },
+  { name: "Tidy", price: "A$69", unit: " a month", what: "Two posts a month, every review answered, holiday hours kept up, and a one-page report." },
+  { name: "Active", price: "A$119", unit: " a month", what: "A post every week, your job photos added, replies within two working days, a kit for asking every customer for a review, and a look at three nearby competitors." },
+  { name: "Listing + Directories", price: "A$199", unit: " a month", what: "Active, plus matching listings on Yellow Pages, True Local, Hotfrog, Apple and Bing." },
+];
+
 const STEPS = [
   { verb: "Ask", img: "/img/shots/trades-phone.jpg", alt: "A demo trades website on a phone", text: "Email me your business name and suburbs. I reply in writing with a few questions. No sales call." },
   { verb: "See", img: "/img/shots/dental.jpg", alt: "First look at a demo dental practice home page", text: "Within 3 working days you see your home page, built with your own details. Free, no obligation." },
@@ -246,6 +254,19 @@ export default function Websites() {
           ))}
         </dl>
         <p className="care-note">3 months minimum (Local Growth 6), then month to month with 30 days&apos; notice. Work outside a package is A$45 an hour, quoted before I start.</p>
+
+        <h3 id="maps" className="maps-h ws-rise">No website yet? Just your Google listing</h3>
+        <p className="maps-sub">Most trade work starts on Google Maps. You stay the owner of your Business Profile and add me as a manager, so I never need your Google password. I can&apos;t promise a ranking. I promise a complete profile, regular posts, every review answered and a report each month.</p>
+        <dl className="cplans">
+          {MAPS.map((p) => (
+            <div key={p.name} className="cplan">
+              <dt>{p.name}</dt>
+              <dd className="cplan-price">{p.price}<span>{p.unit}</span></dd>
+              <dd className="cplan-what">{p.what}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="care-note">Monthly plans: 3 months minimum, then month to month with 30 days&apos; notice. On Care Plus already? Your Google listing is included.</p>
       </section>
 
       <section id="how" className="how" aria-labelledby="how-h">
