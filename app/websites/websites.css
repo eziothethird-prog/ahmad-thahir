@@ -167,6 +167,7 @@ a.demo:hover strong { text-decoration: underline; }
 .care-note { margin-top: 24px; color: var(--ink-soft); max-width: 64ch; font-size: var(--step-small); }
 .maps-h { margin-top: clamp(80px, 9vw, 128px); font-size: var(--step-head); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; max-width: 18ch; }
 .maps-sub { margin-top: 16px; max-width: 60ch; }
+.maps-btn { margin-top: 32px; }
 
 /* ---------- how ---------- */
 .panel { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px var(--m); padding: clamp(72px, 8vw, 128px) var(--m); align-items: center; }

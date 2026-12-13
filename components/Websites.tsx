@@ -3,11 +3,15 @@
 import { useEffect, useState } from "react";
 
 const EMAIL = "thahir@ahmadthahir.com";
-const mail = (subject: string) =>
-  `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-    "Hi Ahmad,\n\nBusiness name:\nTrade / what we do:\nSuburb(s) we serve:\nCurrent website or Facebook page (if any):\nWhat we want more of (quote requests, bookings, calls):\n\nThanks,\n"
-  )}`;
-const QUOTE_MAIL = mail("Website for my business");
+// Questions are what I need to build the free first look, so the first reply can be the preview, not more questions.
+const SITE_BODY =
+  "Hi Ahmad,\n\nBusiness name:\nWhat we do (trade or services):\nSuburbs we work in:\nPhone number customers call:\nCurrent website, Google listing or Facebook page (if any):\nWhat we want more of (calls, quote requests, bookings):\nPhotos of our work we can send (yes / no):\nWhen we'd like it live:\n\nThanks,\n";
+const MAPS_BODY =
+  "Hi Ahmad,\n\nBusiness name:\nLink to our Google listing (or 'not set up yet'):\nWhat we do (trade or services):\nSuburbs we work in:\nPlan we're interested in (Tidy, Active, Listing + Directories, not sure):\n\nThanks,\n";
+const mail = (subject: string, body = SITE_BODY) =>
+  `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const QUOTE_MAIL = mail("Free first look at a website for my business");
+const MAPS_MAIL = mail("Our Google listing", MAPS_BODY);
 
 const DENTAL_DEMO = "https://marlow-street-dental-demo.vercel.app";
 const TRADES_DEMO: string | null = "/demos/tuart-coast/";
@@ -137,7 +141,7 @@ export default function Websites() {
           <a href="#how">How it works</a>
           <a href="#faq">FAQ</a>
         </nav>
-        <a className="ws-btn" href={QUOTE_MAIL}>Ask for a quote</a>
+        <a className="ws-btn" href={QUOTE_MAIL}>Free first look</a>
       </header>
 
       <section className="hero" aria-labelledby="ws-title">
@@ -155,7 +159,7 @@ export default function Websites() {
             Websites for Australian trades and small businesses that turn Google searches into quote requests. Fixed prices from A$690, built in Makassar on the same clock as Perth.
           </p>
           <div className="hero-act">
-            <a className="ws-btn ws-btn-big" href={QUOTE_MAIL}>Ask for a quote</a>
+            <a className="ws-btn ws-btn-big" href={QUOTE_MAIL}>Get a free first look</a>
             <p className="hero-status" aria-live="polite">
               {clock ? (
                 <><strong>{clock.time} in Perth, same as my desk.</strong> {clock.open ? "I'm working now; email usually gets a reply within a few hours." : `I'm off now and reply from ${clock.next}.`}</>
@@ -267,6 +271,7 @@ export default function Websites() {
           ))}
         </dl>
         <p className="care-note">Monthly plans: 3 months minimum, then month to month with 30 days&apos; notice. On Care Plus already? Your Google listing is included.</p>
+        <a className="ws-btn maps-btn" href={MAPS_MAIL}>Ask about your Google listing</a>
       </section>
 
       <section id="how" className="how" aria-labelledby="how-h">
@@ -297,11 +302,12 @@ export default function Websites() {
       <section className="ws-reach" aria-labelledby="contact-h">
         <div className="reach-s">
           <h2 id="contact-h">Tell me your trade and suburbs.</h2>
-          <p>I&apos;ll reply with what your website should do first, in writing, within one working day.</p>
+          <p>I reply within one working day. Within 3 working days you see your home page, built with your own details. Free, and you pay nothing until you like it.</p>
         </div>
         <img className="reach-pic" src="/img/portrait-sm.jpg" alt="Ahmad Thahir" width={170} height={170} loading="lazy" />
         <div className="reach-links">
-          <a className="ws-btn ws-btn-big" href={QUOTE_MAIL}>Ask for a quote</a>
+          <a className="ws-btn ws-btn-big" href={QUOTE_MAIL}>Get a free first look</a>
+          <p className="reach-meta">Opens an email with eight short questions. Answer what you can. No sales call.</p>
           <p className="reach-mail"><a href={QUOTE_MAIL}>{EMAIL}</a> <CopyEmail /></p>
           <p className="reach-meta">Makassar, Indonesia. Same time as Perth, 2–3 hours behind Sydney. Replies within one working day.</p>
         </div>
