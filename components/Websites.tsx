@@ -70,6 +70,7 @@ const FAQ = [
   { q: "Who owns the website and the domain?", a: "You do. The domain is registered in your name, and the design and content are yours once the balance is paid. Leave whenever you like and you take the site with you." },
   { q: "How do I pay?", a: "Invoices are in Australian dollars. Pay by bank transfer to my AUD account (BSB and account number on the invoice) or by PayPal. No GST is added, because I am a non-resident supplier billing your business." },
   { q: "What if I stop the monthly plan?", a: "After the minimum term (3 months, or 6 for Local Growth), give 30 days' notice by email. I send you the site files and help move it to a new host; the first hour of that help is free." },
+  { q: "Can't I just build it myself with an AI tool?", a: "You can, and for some businesses that is enough. Before you do, add up a year of it: the builder subscription, hosting and the domain. Then check three things: does it come up when people search your trade and suburb, is it linked to your Google listing, and does every quote request reach you the same day? If yours does all three, keep it. If not, that is what the packages above are for." },
   { q: "Can you guarantee I'll rank first on Google?", a: "No, and be careful of anyone who does. I commit in writing to what I control: what gets built, the dates, and the monthly work in your plan. Each monthly report shows what changed in calls, quote requests and Google views." },
 ];
 
