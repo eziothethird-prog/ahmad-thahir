@@ -206,6 +206,8 @@ export default function Websites() {
       <section id="prices" className="prices" aria-labelledby="prices-h">
         <h2 id="prices-h" className="prices-h">Websites from <span className="price-block">A$690</span></h2>
         <p className="prices-sub">One fixed price per package, in Australian dollars. Half to start, half before it goes live.</p>
+        {/* real offer the owner honours; remove this line once three clients have signed */}
+        <p className="first-offer ws-rise"><strong>My first three Australian clients get A$200 off any package.</strong> I&apos;m new to Australia and would rather earn your trust than charge full price. When three have signed, this line comes down.</p>
         <div className="builds">
           {/* Business leads; Starter and Growth sit beside it as the smaller and bigger option */}
           {[BUILDS[1], BUILDS[0], BUILDS[2]].map((b, n) => (
