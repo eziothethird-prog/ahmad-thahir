@@ -43,8 +43,17 @@ const STEPS = [
   { verb: "Launch", img: "/img/shots/liveaboard.jpg", alt: "naturalliveaboard.com, a site launched in 2026", text: "Pay the balance and it goes live on your domain, with your logins and a short walkthrough video." },
 ];
 
+// Answers the doubts of buying from an overseas sole trader; every line matches the contract template
+const SAFE = [
+  { h: "You see it before you pay", p: "The home page preview is free. You pay the 50% deposit only if you like it, and the balance only before the site goes live." },
+  { h: "A written agreement", p: "You contract with me, Ahmad Thahir, a sole trader. The agreement sets out what gets built, the dates and what you pay, and is governed by the law of your state." },
+  { h: "If you change your mind", p: "Cancel any time by email. You pay for the work done up to that day, at least the deposit. Nothing more." },
+  { h: "Your customers' details", p: "I keep your logins and enquiries confidential, use them only for your site, and delete them when the work ends. Ask for your own admin login and I never need yours." },
+  { h: "When something breaks", p: "Email me and I reply within one working day, Perth time. Every monthly plan includes hosting, backups and security updates, so you are not on your own." },
+  { h: "Why it costs less", p: "I work alone from Makassar, where running costs are lower, with the same tools and web standards agencies use. I use AI tools to work faster and say so; the decisions and the checking are mine." },
+];
+
 const FAQ = [
-  { q: "Why does it cost less than a local agency?", a: "I work alone from Makassar, Indonesia, where running costs are lower. I use the same mainstream tools and web standards as most agencies. I use AI tools to work faster and say so openly; the design decisions and the checking are mine, and every site is tested on a real phone before you see it." },
   { q: "Do we ever need a phone or video call?", a: "No. Everything happens by email or chat, in writing, so you always have a record of what was agreed. Reply in your own time, between jobs." },
   { q: "Who owns the website and the domain?", a: "You do. The domain is registered in your name, and the design and content are yours once the balance is paid. Leave whenever you like and you take the site with you." },
   { q: "How do I pay?", a: "Invoices are in Australian dollars. Pay by bank transfer to my AUD account (BSB and account number on the invoice) or by PayPal. No GST is added, because I am a non-resident supplier billing your business." },
@@ -209,6 +218,18 @@ export default function Websites() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section id="safe" className="safe" aria-labelledby="safe-h">
+        <h2 id="safe-h" className="sec-h ws-rise">Buying from overseas, without the risk</h2>
+        <ul className="safe-list">
+          {SAFE.map((x) => (
+            <li key={x.h} className="ws-rise">
+              <h3>{x.h}</h3>
+              <p>{x.p}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="care" className="care" aria-labelledby="care-h">
