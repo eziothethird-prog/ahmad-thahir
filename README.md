@@ -1,69 +1,47 @@
-# Ahmad Thahir — Portfolio
+# ahmadthahir-web
 
-Website portfolio pribadi bertema **terminal**, dwibahasa (Indonesia / English) dengan
-toggle **dark / light**, grafik keahlian (radar chart + bar), dan daftar harga jasa website.
-Dibangun dari rancangan Claude Design, diimplementasikan sebagai aplikasi **Next.js**.
+Personal site of Ahmad Thahir, for ahmadthahir.com. Next.js 15 (App Router), static export, bilingual ID/EN.
 
-## Fitur
-- 🌗 Toggle tema **dark/light** (tersimpan di `localStorage`, tanpa flash saat reload)
-- 🌐 Toggle bahasa **ID/EN** (semua konten, label, dan link CV ikut berganti)
-- 📊 Grafik keahlian: **radar chart SVG** + bar proficiency beranimasi saat di-scroll
-- 🧑‍💻 Section: Hero, Pengalaman, Proyek, Prototype/Demo, Keahlian, Pendidikan, Harga, Kontak
-- 📄 Halaman CV siap-cetak (ID & EN) di `/cv/` — buka lalu `Ctrl/Cmd + P` → Save as PDF
-- ⚡ Statis (SSG), First Load JS ~114 kB, responsif mobile → desktop
+## Run
 
-## Menjalankan
-```bash
+```
 npm install
-npm run dev      # http://localhost:3000
+npm run dev        # http://localhost:3100
+npm run build      # writes the static site to out/
 ```
 
-## Build produksi
-```bash
-npm run build
-npm start
-```
+## Where to edit
 
-## Struktur
-```
-app/
-  layout.tsx        # font, metadata SEO, script anti-flash tema
-  page.tsx          # merangkai semua section (client component)
-  globals.css       # token warna (CSS variables) + animasi
-  icon.svg          # favicon
-lib/
-  content.ts        # ⭐ SUMBER KONTEN (dwibahasa) — edit di sini untuk update isi
-  usePrefs.ts       # state tema & bahasa (localStorage)
-components/          # Nav, Hero, Experience, Projects, Prototype, Skills,
-                    # Education, Pricing, Contact, RadarChart, useInView
-public/
-  cv/               # CV siap-cetak (id & en)
-  screenshots/      # taruh screenshot proyek di sini (lihat catatan bawah)
-```
-
-## Cara update konten
-Semua teks, proyek, harga, dan skill ada di **`lib/content.ts`** dalam format `{ id, en }`.
-Ubah di satu tempat, kedua bahasa langsung ikut.
-
-## Screenshot prototype
-Screenshot situs live di-capture otomatis dengan Playwright:
-```bash
-npx playwright install chromium   # sekali saja
-npm run screenshots               # capture ke public/screenshots/
-```
-Target diatur di [`scripts/capture-screenshots.mjs`](scripts/capture-screenshots.mjs)
-(`slot` harus sama dengan `slotId` proyek di `lib/content.ts`). Hasilnya otomatis
-dipakai lewat map `SCREENSHOTS` di `components/Prototype.tsx`.
-
-Kalau mau pakai gambar sendiri, cukup taruh file di `public/screenshots/`
-dengan nama `<slotId>.png` (mis. `proj-evely.png`) lalu daftarkan di map tersebut.
+- `lib/content.ts`: all words (hero, intro, CV sheet, contact, planner rules), social links, stage photos.
+- `lib/projects.ts`: client work (`WORK`) and side projects (`SIDE`).
+- `app/globals.css`: tokens and layout. Design direction: taste-skill "split stage" (`.taste-skill/direction.json`).
+- Empty link slots (YouTube, Steam, Discord) are hidden until an `href` is filled in `content.ts`.
+- `scripts/shots.cjs` re-captures screenshots of the live project sites into `public/img/shots/`.
 
 ## Deploy
-- **Vercel** (paling mudah): push ke GitHub → import di vercel.com → selesai.
-- **VPS / Node**: `npm run build && npm start` (port 3000), pasang di belakang Nginx.
-- **Statis**: proyek ini sudah full static; bisa juga `output: "export"` bila perlu.
 
-## Catatan
-- Link sosial di `lib/content.ts` (`meta.links`) masih placeholder (GitHub/LinkedIn/Instagram) —
-  ganti dengan URL asli.
-- File `Ahmad Thahir Portfolio.html` adalah rancangan bundel asli dari Claude Design (referensi).
+`out/` is plain files: upload to Hostinger shared hosting (public_html), or deploy the repo on Vercel and point ahmadthahir.com at it.
+
+## Live deploy (Hostinger, since 2026-11-27)
+
+Static files sit in `public_html` of ahmadthahir.com on Hostinger. Server address, user, port and key path are in `DEPLOY.local.md` (gitignored, local only).
+
+```
+npm run build
+cd out && /c/Windows/System32/tar.exe -a -c -f ../site.zip *   # Windows tar; Git Bash's GNU tar makes a tarball, not a zip
+scp site.zip to the server, unzip into public_html, then chmod dirs 755 / files 644
+```
+
+Unzip leaves files world-writable, hence the chmod. `public/.htaccess` maps clean URLs (/websites to websites.html) and the 404 page.
+
+/websites is the Australian offer page; /demos/tuart-coast/ is the fictional plumber demo (noindex). Hostinger's CDN can keep a stale 404 for a few minutes after a new file appears.
+
+`public/google98c1d5a2b8646dcb.html` is the Google Search Console verification file: never delete it.
+
+`default.php` (Hostinger placeholder) is still in public_html; index.html wins over it.
+
+## Privacy rules kept in the copy
+
+- No school name for SIPORENNU (its live page shows the school name, so no screenshot or link).
+- No names of private individuals (Natural Liveaboard collaborator, thesis student, sibling).
+- No jamaah data, no family ties, no internal CV notes, no prospect-branded demos.

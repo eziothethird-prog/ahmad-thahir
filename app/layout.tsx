@@ -1,54 +1,73 @@
-import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import { Imbue, Albert_Sans } from "next/font/google";
 import "./globals.css";
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-mono",
-  display: "swap",
-});
+const display = Imbue({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
+const text = Albert_Sans({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--font-text", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Ahmad Thahir — AI-Assisted Web Developer",
+  metadataBase: new URL("https://ahmadthahir.com"),
+  title: "Ahmad Thahir | Web Developer & IT Support, Makassar",
   description:
-    "Portfolio Ahmad Thahir — AI-Assisted Web Developer. Membangun website production dengan Next.js, React, Laravel, Node.js + workflow AI (Claude Code, Cursor). Berbasis di Makassar, Indonesia.",
-  keywords: [
-    "Ahmad Thahir",
-    "AI-Assisted Web Developer",
-    "Web Developer Makassar",
-    "IT Support",
-    "Next.js",
-    "Laravel",
-    "React",
-    "Jasa Website",
-  ],
-  authors: [{ name: "Ahmad Thahir" }],
+    "Ahmad Thahir, web developer & IT support di Makassar. Membangun website untuk travel umrah, kapal wisata, sekolah, dan F&B, plus game Roblox dan alat AI. Terbuka untuk kerja & proyek freelance.",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "Ahmad Thahir — AI-Assisted Web Developer",
-    description:
-      "Portfolio & daftar harga jasa pembuatan website. AI-assisted development · Next.js, React, Laravel, Node.js.",
-    type: "website",
-    locale: "id_ID",
+    title: "Ahmad Thahir | Web Developer & IT Support",
+    description: "Production websites, IT support, Roblox games and AI tools. Makassar, Indonesia.",
+    url: "https://ahmadthahir.com",
+    images: ["/img/portrait.jpg"],
+    type: "profile",
   },
+  icons: { icon: "/favicon.svg" },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0d1117",
-  width: "device-width",
-  initialScale: 1,
+const PERSON = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ahmadthahir.com/#person",
+      name: "Ahmad Thahir",
+      url: "https://ahmadthahir.com",
+      image: "https://ahmadthahir.com/img/portrait.jpg",
+      email: "mailto:hello@ahmadthahir.com",
+      jobTitle: "Web Developer & IT Support",
+      address: { "@type": "PostalAddress", addressLocality: "Makassar", addressRegion: "Sulawesi Selatan", addressCountry: "ID" },
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "Universitas Negeri Makassar" },
+        { "@type": "HighSchool", name: "SMK Telkom Makassar" },
+      ],
+      knowsAbout: ["Web development", "Next.js", "React", "Laravel", "IT support", "Computer networking", "Roblox game development", "ESP32"],
+      knowsLanguage: ["id", "en"],
+      sameAs: [
+        "https://www.linkedin.com/in/ahmad-thahir/",
+        "https://github.com/eziothethird-prog",
+        "https://instagram.com/atstaaa/",
+        "https://www.tiktok.com/@atstaaa",
+        "https://www.roblox.com/users/927017203/profile",
+      ],
+    },
+    { "@type": "WebSite", "@id": "https://ahmadthahir.com/#site", url: "https://ahmadthahir.com", name: "Ahmad Thahir", inLanguage: ["id", "en"], author: { "@id": "https://ahmadthahir.com/#person" } },
+  ],
 };
-
-// Applies saved theme/lang before first paint to avoid a flash of the wrong theme.
-const noFlash = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('lang')||'id';document.documentElement.setAttribute('lang',l);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" data-theme="dark" suppressHydrationWarning>
+    <html lang="id" className={`${display.variable} ${text.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: noFlash }} />
+        {/* restores the saved language before paint and enables entrance motion only when JS runs */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}catch(e){}document.documentElement.classList.add('js')`,
+          }}
+        />
       </head>
-      <body className={jetbrains.variable}>{children}</body>
+      <body>
+        {/* structured data so search engines can show who this is */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON) }} />
+        {children}
+      </body>
     </html>
   );
 }

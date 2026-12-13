@@ -28,3 +28,8 @@ next-env.d.ts
 
 # graphify build cache
 /graphify-out
+
+# local tooling output
+/.taste-skill
+/content-research
+/DEPLOY.local.md

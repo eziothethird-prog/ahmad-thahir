@@ -1,0 +1,268 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+const EMAIL = "thahir@ahmadthahir.com";
+const mail = (subject: string) =>
+  `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+    "Hi Thahir,\n\nBusiness name:\nTrade / what we do:\nSuburb(s) we serve:\nCurrent website or Facebook page (if any):\nWhat we want more of (quote requests, bookings, calls):\n\nThanks,\n"
+  )}`;
+const QUOTE_MAIL = mail("Website for my business");
+
+const DENTAL_DEMO = "https://marlow-street-dental-demo.vercel.app";
+const TRADES_DEMO: string | null = "/demos/tuart-coast/";
+
+const WORK = [
+  { name: "AWM Tour", href: "https://awmtour.com", img: "/img/shots/awmtour.jpg", what: "Umrah travel agency. Packages, schedules and bookings to WhatsApp.", year: "2023–2026" },
+  { name: "Natural Liveaboard", href: "https://naturalliveaboard.com", img: "/img/shots/liveaboard.jpg", what: "Boat trips in Komodo. Three languages, per-cabin prices, booking requests.", year: "2026" },
+  { name: "Evely Bakery", href: null, img: "/img/evely.jpg", what: "Bakery with several outlets. Catalogue and pre-orders, all editable by the owner.", year: "2026" },
+];
+
+const NOTES = [
+  { t: "Call and quote, one thumb away", d: "Your number and a quote button sit on the first screen and stay pinned to the bottom of the phone." },
+  { t: "Licence and insurance up front", d: "Licence numbers, public liability and warranty shown before anyone scrolls, where customers look before they ring." },
+  { t: "Your suburbs, by name", d: "The suburbs you actually work in, written out, so Google and customers know you cover them." },
+];
+
+const BUILDS = [
+  { name: "Starter", price: "A$690", time: "7 days", items: ["One long page", "Call and quote buttons", "Enquiry form to your inbox", "Your Google reviews linked"] },
+  { name: "Business", price: "A$1,490", time: "2–3 weeks", items: ["5–7 pages: services, areas, gallery", "Quote or booking form", "Local Google basics set up", "Two rounds of changes"] },
+  { name: "Growth", price: "A$2,490", time: "3–4 weeks", items: ["Everything in Business", "Up to 5 suburb or service pages", "Online booking or a small catalogue", "Help writing the words"] },
+];
+
+const PLANS = [
+  { name: "Care", price: "A$49", what: "Hosting, security updates, backups, and 30 minutes of small changes a month." },
+  { name: "Care Plus", price: "A$129", what: "Care, plus 2 hours of changes, your Google Business Profile kept fresh, and a one-page report each month." },
+  { name: "Local Growth", price: "A$299", what: "Care Plus, plus 2 new suburb or service pages a month, directory listings and review replies." },
+];
+
+const STEPS = [
+  { verb: "Ask", img: "/img/shots/trades-phone.jpg", alt: "A demo trades website on a phone", text: "Email me your business name and suburbs. I reply in writing with a few questions. No sales call." },
+  { verb: "See", img: "/img/shots/dental.jpg", alt: "First look at a demo dental practice home page", text: "Within 3 working days you see your home page, built with your own details. Free, no obligation." },
+  { verb: "Build", img: "/img/desk.jpg", alt: "Ahmad at his desk in Makassar, building a website on two screens", text: "Like it? Pay a 50% deposit and I build the rest on a private preview link you can check any time." },
+  { verb: "Launch", img: "/img/shots/liveaboard.jpg", alt: "naturalliveaboard.com, a site launched in 2026", text: "Pay the balance and it goes live on your domain, with your logins and a short walkthrough video." },
+];
+
+const FAQ = [
+  { q: "Why does it cost less than a local agency?", a: "I work alone from Makassar, Indonesia, where running costs are lower. The tools, the code and the standards are the ones Australian agencies use. I use AI tools to work faster and say so openly; the design decisions and the checking are mine, and every site is tested on a real phone before you see it." },
+  { q: "Do we ever need a phone or video call?", a: "No. Everything happens by email or chat, in writing, so you always have a record of what was agreed. Reply in your own time, between jobs." },
+  { q: "Who owns the website and the domain?", a: "You do. The domain is registered in your name, and the design and content are yours once the balance is paid. Leave whenever you like and you take the site with you." },
+  { q: "How do I pay?", a: "Invoices are in Australian dollars. Pay by bank transfer to my AUD account (BSB and account number on the invoice) or by PayPal. No GST is added, because I am a non-resident supplier billing your business." },
+  { q: "What if I stop the monthly plan?", a: "After the minimum term (3 months, or 6 for Local Growth), give 30 days' notice by email. I send you the site files and help move it to a new host; the first hour of that help is free." },
+  { q: "Can you guarantee I'll rank first on Google?", a: "No, and be careful of anyone who does. I guarantee what I control: what gets built, the dates, and the monthly work in your plan. Each monthly report shows what changed in calls, quote requests and Google views." },
+];
+
+function usePerthClock() {
+  const [now, setNow] = useState<{ time: string; open: boolean } | null>(null);
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Perth", hour: "numeric", minute: "2-digit", hour12: true });
+    const parts = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Perth", weekday: "short", hour: "numeric", hour12: false });
+    const tick = () => {
+      const d = new Date();
+      const p = Object.fromEntries(parts.formatToParts(d).map((x) => [x.type, x.value]));
+      const h = Number(p.hour) % 24;
+      setNow({ time: fmt.format(d).replace(" ", " "), open: p.weekday !== "Sun" && h >= 8 && h < 18 });
+    };
+    tick();
+    const id = setInterval(tick, 15000);
+    return () => clearInterval(id);
+  }, []);
+  return now;
+}
+
+// mailto does nothing on phones with no mail app set up, so the address is always visible and copyable
+function CopyEmail() {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      className="copy"
+      onClick={() => navigator.clipboard?.writeText(EMAIL).then(() => { setDone(true); setTimeout(() => setDone(false), 2000); })}
+    >
+      {done ? "Copied" : "Copy email"}
+    </button>
+  );
+}
+
+export default function Websites() {
+  const clock = usePerthClock();
+
+  // entrances: headings and items rise once, step pictures settle; content is visible without JS
+  useEffect(() => {
+    let left = [...document.querySelectorAll<HTMLElement>(".ws .settle, .ws .ws-rise")];
+    const check = () => {
+      left = left.filter((el) => {
+        if (el.getBoundingClientRect().top < innerHeight * 0.9) { el.classList.add("shown"); return false; }
+        return true;
+      });
+      if (!left.length) removeEventListener("scroll", check);
+    };
+    check();
+    addEventListener("scroll", check, { passive: true });
+    return () => removeEventListener("scroll", check);
+  }, []);
+
+  return (
+    <div className="ws" lang="en">
+      {/* React 19 hoists this into <head>, so the font is not chained behind the CSS */}
+      <link rel="preconnect" href="https://api.fontshare.com" />
+      <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
+      <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" precedence="default" />
+
+      <header className="ws-bar">
+        <a href="/" className="ws-mark">Ahmad Thahir</a>
+        <nav aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#prices">Prices</a>
+          <a href="#how">How it works</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a className="ws-btn" href={QUOTE_MAIL}>Ask for a quote</a>
+      </header>
+
+      <section className="hero" aria-labelledby="ws-title">
+        <div className="hero-copy">
+          <h1 id="ws-title" className="hero-h">
+            <span className="ink-a">Websites on<br />Perth&nbsp;time</span>
+            <span className="ink-b" aria-hidden="true">Websites on<br />Perth&nbsp;time</span>
+          </h1>
+        </div>
+        <figure className="hero-phone">
+          <img src="/img/shots/trades-phone.jpg" width={390} height={844} alt="A demo website for a Perth plumber, on a phone" />
+        </figure>
+        <div className="hero-foot">
+          <p className="hero-lead">
+            Websites for Australian trades and small businesses that turn Google searches into quote requests. Fixed prices from A$690, built in Makassar on the same clock as Perth.
+          </p>
+          <div className="hero-act">
+            <a className="ws-btn ws-btn-big" href={QUOTE_MAIL}>Ask for a quote</a>
+            <p className="hero-status" aria-live="polite">
+              {clock ? (
+                <><strong>{clock.time} in Perth, same as my desk.</strong> {clock.open ? "I'm working now; email gets a reply within a few hours." : "I'm off for the day and reply from 8 am."}</>
+              ) : "Same clock as Perth. Replies within one working day."}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="promise">
+        <div><h2>See your home page in 3 days.</h2><p>Free. You pay nothing until you like it.</p></div>
+        <div><h2>Invoiced in Australian dollars.</h2><p>Paid to an AUD account, no GST added.</p></div>
+        <div><h2>Your domain, your logins.</h2><p>Registered in your name. Leave any time with your site.</p></div>
+      </div>
+
+      <section className="show" aria-labelledby="show-h">
+        <h2 id="show-h" className="sec-h ws-rise">What your site does on a customer&apos;s phone</h2>
+        <div className="show-grid">
+          <figure className="show-pics">
+            <img className="show-desk" src="/img/shots/trades-desktop.jpg" width={1440} height={744} loading="lazy" alt="Demo website for a fictional Joondalup plumbing and gas business, on a laptop screen" />
+            <img className="show-phone" src="/img/shots/trades-phone.jpg" width={390} height={844} loading="lazy" alt="The same demo website on a phone, with call and quote buttons pinned to the bottom" />
+            <figcaption>Demo for a fictional Joondalup plumber{TRADES_DEMO ? <> · <a href={TRADES_DEMO} target="_blank" rel="noopener">open it</a></> : null}</figcaption>
+          </figure>
+          <ul className="notes">
+            {NOTES.map((n) => (
+              <li key={n.t} className="ws-rise"><h3>{n.t}</h3><p>{n.d}</p></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="work" className="proof" aria-labelledby="work-h">
+        <h2 id="work-h" className="sec-h ws-rise">Sites I&apos;ve built for real businesses</h2>
+        <div className="proof-grid">
+          {WORK.map((w) => (
+            <article key={w.name} className="proof-card ws-rise">
+              <img src={w.img} width={1280} height={800} loading="lazy" alt={`${w.name} website home page`} />
+              <h3>{w.name} <span>{w.year}</span></h3>
+              <p>{w.what}</p>
+              {w.href ? <a href={w.href} target="_blank" rel="noopener">Visit the site</a> : <span className="proof-off">Live, address on request</span>}
+            </article>
+          ))}
+        </div>
+        <div className="demo-row">
+          <a className="demo" href={DENTAL_DEMO} target="_blank" rel="noopener">
+            <img src="/img/shots/dental.jpg" width={1280} height={800} loading="lazy" alt="Marlow Street Dental demo website" />
+            <span><strong>Demo for an Australian dental practice.</strong> Fictional business, real build. Open it.</span>
+          </a>
+          <a className="demo" href="/demos/tuart-coast/" target="_blank" rel="noopener">
+            <img src="/img/shots/trades-desktop.jpg" width={1440} height={744} loading="lazy" alt="Tuart Coast Plumbing and Gas demo website" />
+            <span><strong>Demo for a Perth plumber.</strong> Fictional business, real build. Open it.</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="prices" className="prices" aria-labelledby="prices-h">
+        <h2 id="prices-h" className="prices-h">Websites from <span className="price-block">A$690</span></h2>
+        <p className="prices-sub">One fixed price per package, in Australian dollars. Half to start, half before it goes live.</p>
+        <div className="builds">
+          {BUILDS.map((b) => (
+            <article key={b.name} className="build ws-rise">
+              <h3>{b.name}</h3>
+              <p className="build-price">{b.price}</p>
+              <p className="build-time">Ready in {b.time}</p>
+              <ul>{b.items.map((i) => <li key={i}>{i}</li>)}</ul>
+              <a className="ws-btn" href={mail(`Quote for a ${b.name} website`)}>Quote for {b.name}</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="care" className="care" aria-labelledby="care-h">
+        <h2 id="care-h" className="sec-h ws-rise">Monthly care, so it keeps working</h2>
+        <dl className="cplans">
+          {PLANS.map((p) => (
+            <div key={p.name} className="cplan">
+              <dt>{p.name}</dt>
+              <dd className="cplan-price">{p.price}<span> a month</span></dd>
+              <dd className="cplan-what">{p.what}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="care-note">3 months minimum (Local Growth 6), then month to month with 30 days&apos; notice. Work outside a package is A$45 an hour, quoted before I start.</p>
+      </section>
+
+      <section id="how" className="how" aria-labelledby="how-h">
+        <h2 id="how-h" className="sr-only">How it works</h2>
+        {STEPS.map((s, i) => (
+          <div key={s.verb} className={`panel panel-${i % 2 ? "light" : "dark"}`}>
+            <div className="panel-copy">
+              <h3 className="panel-verb">{s.verb}</h3>
+              <p className="panel-text">{s.text}</p>
+            </div>
+            <div className="panel-pic settle"><img src={s.img} alt={s.alt} width={900} height={1100} loading="lazy" /></div>
+          </div>
+        ))}
+      </section>
+
+      <section id="faq" className="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h" className="sec-h ws-rise">Fair questions</h2>
+        <div className="faq-list">
+          {FAQ.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="ws-reach" aria-labelledby="contact-h">
+        <div className="reach-s">
+          <h2 id="contact-h">Tell me your trade and suburbs.</h2>
+          <p>I&apos;ll reply with what your website should do first, in writing, within one working day.</p>
+        </div>
+        <img className="reach-pic" src="/img/portrait.jpg" alt="Ahmad Thahir" width={170} height={170} loading="lazy" />
+        <div className="reach-links">
+          <a className="ws-btn ws-btn-big" href={QUOTE_MAIL}>Ask for a quote</a>
+          <p className="reach-mail"><a href={QUOTE_MAIL}>{EMAIL}</a> <CopyEmail /></p>
+          <p className="reach-meta">Makassar, Indonesia. Same time as Perth, 2–3 hours behind Sydney. Replies within one working day.</p>
+        </div>
+      </section>
+
+      <footer className="ws-foot">
+        <div className="foot-name" aria-hidden="true">Thahir</div>
+        <p className="foot-small">© 2026 Ahmad Thahir · Sole trader, Makassar, Indonesia · Demos show fictional businesses · Demo photos are stock, credited on each demo. <a href="/">Full portfolio and CV</a></p>
+      </footer>
+    </div>
+  );
+}
